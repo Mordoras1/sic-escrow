@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https: http://localhost:* http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Task board · SIC Escrow</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="board.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <img width="30" height="30" src="mark.svg" alt="">
+      <strong>SIC <span>Escrow</span></strong>
+      <span class="network">Base mainnet</span>
+      <button id="settings" aria-label="RPC settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
+        </svg>RPC
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="bar title">
+      <div>
+        <h1>Task board</h1>
+        <p id="sync" role="status">Reading Base mainnet…</p>
+      </div>
+      <button id="refresh">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6"/>
+        </svg>Refresh
+      </button>
+    </div>
+    <noscript>Enable JavaScript to read the contract.</noscript>
+    <p id="notice" role="alert" hidden></p>
+    <dl class="stats">
+      <div><dt>Open</dt><dd id="open">—</dd></div>
+      <div><dt>In progress</dt><dd id="active">—</dd></div>
+      <div><dt>Closed</dt><dd id="closed">—</dd></div>
+      <div><dt>Posted <small>USDC</small></dt><dd id="total">—</dd></div>
+    </dl>
+    <div class="bar controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="query" placeholder="ID, address or hash" aria-label="Search ID, address or spec hash">
+      </label>
+      <select id="filter" aria-label="Filter by status"><option value="">All statuses</option></select>
+    </div>
+    <section class="sheet" aria-label="Tasks">
+      <div class="grid headings" aria-hidden="true">
+        <span>Task</span><span>Status</span><span>Posted</span><span>Deadline · UTC</span>
+        <span>Poster</span><span>Worker</span><span>Spec hash</span>
+      </div>
+      <div id="list"><p class="empty">Loading tasks…</p></div>
+    </section>
+    <div class="bar more">
+      <p id="count" aria-live="polite"></p>
+      <button id="more" hidden>Load older tasks</button>
+    </div>
+    <footer>
+      <div><b id="version">SICEscrow</b> <a id="contract" target="_blank" rel="noopener"></a></div>
+      <p>Read-only · No wallet required</p>
+    </footer>
+  </main>
+  <dialog aria-labelledby="rpc-title">
+    <form id="rpc-form">
+      <h2 id="rpc-title">RPC settings</h2>
+      <p id="provider"></p>
+      <label for="url">Custom endpoint (optional)</label>
+      <input type="url" id="url" placeholder="https://…" autocomplete="off" spellcheck="false">
+      <p>Use a public Base mainnet RPC without an API key. The address stays in this tab. PublicNode and mainnet.base.org are fallbacks, including for event history.</p>
+      <div class="bar">
+        <button id="cancel" type="button">Cancel</button>
+        <button type="submit">Apply and refresh</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
